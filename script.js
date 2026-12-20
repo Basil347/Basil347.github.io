@@ -79,7 +79,8 @@
     closeMenu(hiddenFocusedLink);
   });
 
-  document.querySelector('#current-year').textContent = new Date().getFullYear();
+  // Shows 2027 already, then keeps up with the calendar from 2028 onwards.
+  document.querySelector('#current-year').textContent = Math.max(2027, new Date().getFullYear());
 
   if ('IntersectionObserver' in window) {
     // Enhance the navigation with the section currently in view.
