@@ -358,6 +358,9 @@ h1>span{color:var(--blue);background:linear-gradient(110deg,var(--blue) 15%,var(
    the near ones faster than the far ones. Transform-only and infinite, so it keeps
    turning while the page scrolls and never needs a scroll listener to drive it. */
 @keyframes orbit-spin { to { transform: rotate(-360deg); } }
+/* The tracks are square boxes, so their invisible corners swing past the page edge as
+   they spin. Clip sideways only: nothing visible is cut and no scrollbar appears. */
+.hero-shell { overflow-x: clip; }
 @keyframes sun-pulse {
   0%, 100% { opacity: .8; scale: 1; }
   50% { opacity: 1; scale: 1.05; }
@@ -394,3 +397,21 @@ h1>span{color:var(--blue);background:linear-gradient(110deg,var(--blue) 15%,var(
   h1>span, .name-dot { background: none; -webkit-text-fill-color: currentColor; }
 }
 @media print{body{padding-top:0}.hero-shell{margin-top:0;padding-top:0}.site-header,.hero-art,.hero-bottom,.hero-actions,.hero-socials,.contact-art,.back-to-top{display:none}body{font-size:11px}.container{width:100%}.section{padding-block:24px}.hero{display:block;padding-top:10px;min-height:auto}.hero-copy{padding:0}h1{font-size:40px}h2{font-size:25px}.project-card,.skill-card,.education-card,.timeline-item{break-inside:avoid}.project-visual{display:none}.project-card{display:block}.contact-panel{background:#fff;color:var(--navy);padding:20px;border:1px solid var(--line)}.contact-panel p,.contact-panel .eyebrow,.contact-linkedin{color:var(--muted)!important}.contact-panel h2{font-size:28px}.site-footer{margin-top:0}.reveal.is-entering{animation:none}}
+
+/* Cursor effects, created by script.js only for mouse users who allow motion.
+   The ring trails the pointer and wraps links; the ping is two waves per click. */
+.cursor-ring, .cursor-ping { position: fixed; top: 0; left: 0; z-index: 90; pointer-events: none; }
+/* Some panels stay dark in the light theme and need the lighter blue. */
+.cursor-ring.is-on-dark, .cursor-ping.is-on-dark { --blue: #8db6ff; }
+.cursor-ring { border: 1.5px solid var(--blue); opacity: 0; transition: opacity .2s, background-color .2s, border-color .2s; will-change: transform; }
+.cursor-ring.is-visible { opacity: .6; }
+.cursor-ring.is-visible.is-wrapping { opacity: 1; background-color: #2563eb12; }
+.cursor-ping span { position: absolute; width: 90px; height: 90px; margin: -45px 0 0 -45px; border: 2px solid var(--blue); border-radius: 50%; opacity: 0; animation: cursor-ping .7s cubic-bezier(.2,.6,.35,1); }
+.cursor-ping span:last-child { animation-delay: .16s; }
+@keyframes cursor-ping {
+  from { opacity: .85; transform: scale(.1); }
+  to { opacity: 0; transform: scale(1); }
+}
+/* The trailing ring replaces the static ring cursor, so links keep the plain dot. */
+:root.has-cursor-ring :is(a, button, summary, label, [role="button"]) { cursor: var(--cursor-dot); }
+@media print { .cursor-ring, .cursor-ping { display: none; } }
